@@ -1370,5 +1370,4 @@ render_binance_public_panel(PROJECT_ROOT)
 
 st.divider()
 
-render_live_eth_panel(PROJECT_ROOT)
-st.divider()
+

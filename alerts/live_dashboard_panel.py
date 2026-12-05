@@ -2,11 +2,11 @@
 
 import pandas as pd
 import streamlit as st
+from alerts.market_monitor import scan_market
 
 
 def render_live_eth_panel(project_root: str | Path) -> None:
     """Render a live-refreshing ETH market overview."""
-
     project_root = Path(project_root)
 
     @st.fragment(run_every="30s")
@@ -35,7 +35,6 @@ def render_live_eth_panel(project_root: str | Path) -> None:
         change = latest.get("change_pct", 0)
         volume = latest.get("volume_usd")
 
-        # Market trend classification
         if ema9 > ema20:
             trend = "BULLISH"
         elif ema9 < ema20:
@@ -43,39 +42,20 @@ def render_live_eth_panel(project_root: str | Path) -> None:
         else:
             trend = "NEUTRAL"
 
-        # Dashboard header
         st.caption(
             "ETH/USDT | Automatic refresh: 30 seconds | "
             f"Data source: {result.get('source', 'Unknown')}"
         )
 
-        # Main market metrics
         c1, c2, c3, c4 = st.columns(4)
 
-        c1.metric(
-            "ETH Price",
-            f"${price:,.2f}",
-            f"{change:+.2f}%"
-        )
-
-        c2.metric(
-            "EMA 9",
-            f"${ema9:,.2f}"
-        )
-
-        c3.metric(
-            "EMA 20",
-            f"${ema20:,.2f}"
-        )
-
-        c4.metric(
-            "RSI 14",
-            f"{rsi:.2f}" if rsi is not None else "N/A"
-        )
+        c1.metric("ETH Price", f"${price:,.2f}", f"{change:+.2f}%")
+        c2.metric("EMA 9", f"${ema9:,.2f}")
+        c3.metric("EMA 20", f"${ema20:,.2f}")
+        c4.metric("RSI 14", f"{rsi:.2f}" if rsi is not None else "N/A")
 
         st.divider()
 
-        # Trend and market information
         left, right = st.columns(2)
 
         with left:
@@ -107,8 +87,6 @@ def render_live_eth_panel(project_root: str | Path) -> None:
                     st.info("RSI: Within normal range")
 
         st.divider()
-
-        # Latest alert information
         st.markdown("#### Latest ETH Alert Events")
 
         alerts = result.get("new_alerts", [])
