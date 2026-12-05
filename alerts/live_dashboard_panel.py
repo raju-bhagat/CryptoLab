@@ -3,8 +3,6 @@
 import pandas as pd
 import streamlit as st
 
-from .market_monitor import scan_market
-
 
 def render_live_eth_panel(project_root: str | Path) -> None:
     """Render a live-refreshing ETH market overview."""
