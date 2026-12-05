@@ -1,0 +1,11 @@
+{
+    "model": "Optimized Logistic Regression",
+    "test_rows": 212,
+    "accuracy_pct": 48.58,
+    "balanced_accuracy_pct": 48.58,
+    "precision_up_pct": 48.72,
+    "recall_up_pct": 53.77,
+    "f1_up_pct": 51.12,
+    "roc_auc_pct": 45.17,
+    "majority_baseline_pct": 50.0
+}

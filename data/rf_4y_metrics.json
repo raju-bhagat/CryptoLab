@@ -1,0 +1,11 @@
+{
+    "model": "Optimized Random Forest",
+    "test_rows": 212,
+    "accuracy_pct": 47.17,
+    "balanced_accuracy_pct": 47.17,
+    "precision_up_pct": 48.03,
+    "recall_up_pct": 68.87,
+    "f1_up_pct": 56.59,
+    "roc_auc_pct": 47.33,
+    "majority_baseline_pct": 50.0
+}

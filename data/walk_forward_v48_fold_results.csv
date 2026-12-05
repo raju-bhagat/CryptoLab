@@ -1,0 +1,26 @@
+fold,model,feature_set,feature_count,accuracy_pct,balanced_accuracy_pct,roc_auc_pct
+1,Dummy Baseline,None,0,44.26,50.0,50.0
+1,Logistic Regression,Full,23,47.66,49.49,50.04
+1,Random Forest,Full,23,51.06,52.44,51.31
+1,Logistic Regression,Reduced,15,47.66,49.88,51.11
+1,Random Forest,Reduced,15,47.23,49.3,49.79
+2,Dummy Baseline,None,0,51.91,50.0,50.0
+2,Logistic Regression,Full,23,52.77,52.52,53.87
+2,Random Forest,Full,23,52.77,52.48,53.51
+2,Logistic Regression,Reduced,16,52.77,52.48,54.61
+2,Random Forest,Reduced,16,53.62,53.34,53.03
+3,Dummy Baseline,None,0,51.49,50.0,50.0
+3,Logistic Regression,Full,23,51.06,50.7,54.43
+3,Random Forest,Full,23,49.79,49.62,49.44
+3,Logistic Regression,Reduced,16,52.34,52.02,54.68
+3,Random Forest,Reduced,16,45.53,45.33,47.9
+4,Dummy Baseline,None,0,48.09,50.0,50.0
+4,Logistic Regression,Full,23,51.91,52.02,52.18
+4,Random Forest,Full,23,51.49,51.65,51.99
+4,Logistic Regression,Reduced,16,53.19,53.35,52.45
+4,Random Forest,Reduced,16,49.79,50.04,51.04
+5,Dummy Baseline,None,0,51.06,50.0,50.0
+5,Logistic Regression,Full,23,48.51,48.46,47.07
+5,Random Forest,Full,23,48.94,48.61,48.62
+5,Logistic Regression,Reduced,16,48.94,48.84,46.72
+5,Random Forest,Reduced,16,49.36,49.08,49.8

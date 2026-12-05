@@ -1,0 +1,4 @@
+strategy,initial_capital,final_equity,total_return_pct,max_drawdown_pct,entries,exits
+SMA 10/30,1000.0,1003.98,0.4,-21.66,6,6
+SMA 20/50,1000.0,979.14,-2.09,-30.88,3,3
+Buy and Hold,1000.0,499.89,-50.01,-53.28,0,0

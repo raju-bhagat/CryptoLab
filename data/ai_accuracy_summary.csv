@@ -1,0 +1,2 @@
+total_predictions,correct_predictions,incorrect_predictions,accuracy_pct,up_precision_pct,down_precision_pct,majority_baseline_pct,up_actual_up_predicted,up_actual_down_predicted,down_actual_down_predicted,down_actual_up_predicted
+68,37,31,54.41176470588235,48.38709677419355,59.45945945945946,55.88235294117647,15,15,22,16

@@ -1,0 +1,15 @@
+feature_1,feature_2,correlation
+daily_return,log_return,0.9991636416636479
+daily_return,candle_body_pct,0.999928868748182
+log_return,candle_body_pct,0.9990909681633835
+sma_10_ratio,ema_12_ratio,0.968837895047979
+sma_20_ratio,ema_12_ratio,0.9585717904359361
+sma_20_ratio,ema_26_ratio,0.96500151937499
+sma_20_ratio,rsi_14,0.9222518656562274
+sma_20_ratio,roc_10,0.9211323332068916
+sma_50_ratio,ema_26_ratio,0.9421999825292964
+sma_50_ratio,macd_pct,0.9525673141245389
+sma_50_ratio,rsi_14,0.9160016229872848
+ema_12_ratio,ema_26_ratio,0.9304647374014812
+ema_26_ratio,rsi_14,0.959934594498049
+ema_26_ratio,roc_20,0.9019957948247229

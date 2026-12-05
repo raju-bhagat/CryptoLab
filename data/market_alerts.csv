@@ -1,0 +1,2 @@
+timestamp_utc,candle_date,symbol,alert_type,direction,severity,price_usd,message,fingerprint
+2026-12-04T09:00:36+00:00,2026-12-03T06:58:40+00:00,ETH/USDT,CLOSE_BREAKDOWN,BEARISH,MEDIUM,1594.09,Price closed below the previous 20 observations.,8ac796b674704fafdd5d

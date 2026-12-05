@@ -1,0 +1,16 @@
+fold,model,train_rows,validation_rows,accuracy_pct,balanced_accuracy_pct,roc_auc_pct
+1,Dummy Baseline,235,235,44.26,50.0,50.0
+1,Logistic Regression,235,235,47.66,49.49,50.04
+1,Random Forest,235,235,51.06,52.44,51.31
+2,Dummy Baseline,470,235,51.91,50.0,50.0
+2,Logistic Regression,470,235,52.77,52.52,53.87
+2,Random Forest,470,235,52.77,52.48,53.51
+3,Dummy Baseline,705,235,51.49,50.0,50.0
+3,Logistic Regression,705,235,51.06,50.7,54.43
+3,Random Forest,705,235,49.79,49.62,49.44
+4,Dummy Baseline,940,235,48.09,50.0,50.0
+4,Logistic Regression,940,235,51.91,52.02,52.18
+4,Random Forest,940,235,51.49,51.65,51.99
+5,Dummy Baseline,1175,235,51.06,50.0,50.0
+5,Logistic Regression,1175,235,48.51,48.46,47.07
+5,Random Forest,1175,235,48.94,48.61,48.62

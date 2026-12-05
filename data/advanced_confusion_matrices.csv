@@ -1,0 +1,5 @@
+model,true_negative,false_positive,false_negative,true_positive
+Random Forest,49,22,44,35
+Logistic Regression,39,32,41,38
+Gradient Boosting,48,23,60,19
+Majority Baseline,37,34,53,26

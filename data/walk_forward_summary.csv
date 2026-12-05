@@ -1,0 +1,4 @@
+model,mean_accuracy_pct,mean_balanced_accuracy_pct,mean_roc_auc_pct,std_balanced_accuracy_pct
+Dummy Baseline,49.36,50.0,50.0,0.0
+Logistic Regression,50.38,50.64,51.52,1.7
+Random Forest,50.81,50.96,50.97,1.75

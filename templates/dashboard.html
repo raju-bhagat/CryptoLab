@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoLab | Backtesting Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #0b1120;
+            color: #e5e7eb;
+            font-family: Arial, sans-serif;
+        }
+        .container { max-width: 1250px; margin: auto; }
+        h1 { color: #38bdf8; }
+        .subtitle { color: #94a3b8; }
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .card, .panel {
+            background: #172033;
+            border: 1px solid #263449;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .card small { color: #94a3b8; }
+        .value { font-size: 26px; font-weight: bold; margin-top: 10px; }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: end;
+        }
+        label { display: block; color: #94a3b8; margin-bottom: 7px; }
+        input, button {
+            padding: 11px;
+            border-radius: 7px;
+            border: 1px solid #334155;
+            background: #0b1120;
+            color: white;
+        }
+        button {
+            background: #0284c7;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover { background: #0369a1; }
+        #chart { width: 100%; height: 450px; }
+        #status { color: #94a3b8; margin-top: 15px; }
+        @media(max-width: 600px) {
+            body { padding: 12px; }
+            #chart { height: 350px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>CryptoLab</h1>
+    <p class="subtitle">Ethereum Historical Backtesting Dashboard</p>
+
+    <div class="cards">
+        <div class="card">
+            <small>Final Strategy Equity</small>
+            <div class="value" id="equity">$--</div>
+        </div>
+        <div class="card">
+            <small>Strategy Return</small>
+            <div class="value" id="returns">--%</div>
+        </div>
+        <div class="card">
+            <small>Buy & Hold Return</small>
+            <div class="value" id="benchmark">--%</div>
+        </div>
+        <div class="card">
+            <small>Maximum Drawdown</small>
+            <div class="value" id="drawdown">--%</div>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h3>Select Historical Period</h3>
+        <div class="filters">
+            <div>
+                <label for="start">Start date</label>
+                <input type="date" id="start">
+            </div>
+            <div>
+                <label for="end">End date</label>
+                <input type="date" id="end">
+            </div>
+            <button onclick="loadBacktest()">Apply Date Range</button>
+            <button onclick="resetDates()">Reset</button>
+        </div>
+        <p id="status">Loading historical data...</p>
+    </div>
+
+    <div class="panel" style="margin-top:20px">
+        <h3>Equity Curve: ETH Strategy vs Buy & Hold</h3>
+        <div id="chart"></div>
+    </div>
+</div>
+
+<script>
+const API = "/api/backtest/history";
+
+async function loadBacktest() {
+    const start = document.getElementById("start").value;
+    const end = document.getElementById("end").value;
+
+    if (start && end && start > end) {
+        document.getElementById("status").textContent =
+            "Error: Start date must be before end date.";
+        return;
+    }
+
+    const params = new URLSearchParams();
+    if (start) params.set("start_date", start);
+    if (end) params.set("end_date", end);
+
+    document.getElementById("status").textContent = "Loading...";
+
+    try {
+        const response = await fetch(`${API}?${params.toString()}`);
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Could not load backtest data");
+        }
+
+        if (!data.equity_curve.length) {
+            throw new Error("No data found for this date range.");
+        }
+
+        document.getElementById("equity").textContent =
+            "$" + data.final_equity.toFixed(2);
+
+        document.getElementById("returns").textContent =
+            data.total_return_pct.toFixed(2) + "%";
+
+        document.getElementById("benchmark").textContent =
+            data.buy_and_hold_return_pct.toFixed(2) + "%";
+
+        document.getElementById("drawdown").textContent =
+            data.max_drawdown_pct.toFixed(2) + "%";
+
+        const dates = data.equity_curve.map(p => p.date);
+
+        Plotly.react("chart", [
+            {
+                x: dates,
+                y: data.equity_curve.map(p => p.strategy_equity),
+                name: "ETH Strategy",
+                type: "scatter",
+                mode: "lines",
+                line: {width: 3}
+            },
+            {
+                x: dates,
+                y: data.equity_curve.map(p => p.benchmark_equity),
+                name: "Buy & Hold",
+                type: "scatter",
+                mode: "lines",
+                line: {width: 2, dash: "dot"}
+            }
+        ], {
+            paper_bgcolor: "#172033",
+            plot_bgcolor: "#172033",
+            font: {color: "#e5e7eb"},
+            margin: {t: 20, r: 20, b: 55, l: 65},
+            xaxis: {title: "Date", gridcolor: "#263449"},
+            yaxis: {title: "Portfolio Value (USD)", gridcolor: "#263449"},
+            legend: {orientation: "h", y: 1.12},
+            hovermode: "x unified"
+        }, {responsive: true});
+
+        document.getElementById("status").textContent =
+            `Loaded ${data.data_points} data points: ${data.start_date} to ${data.end_date}`;
+
+    } catch (error) {
+        document.getElementById("status").textContent = error.message;
+    }
+}
+
+function resetDates() {
+    document.getElementById("start").value = "";
+    document.getElementById("end").value = "";
+    loadBacktest();
+}
+
+loadBacktest();
+</script>
+</body>
+</html>
