@@ -2,9 +2,8 @@
 
 import pandas as pd
 import streamlit as st
+
 from alerts.market_monitor import scan_market
-
-
 def render_live_eth_panel(project_root: str | Path) -> None:
     """Render a live-refreshing ETH market overview."""
     project_root = Path(project_root)
